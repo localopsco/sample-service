@@ -20,8 +20,49 @@ const funMessages = [
   "I could've been a database, but I chose a life of service 🫡",
 ]
 
+// Test metrics
+promClient.collectDefaultMetrics();
+
+const httpRequestsTotal = new promClient.Counter({
+  name: 'web_http_requests_total',
+  help: 'Total HTTP requests handled by the web service',
+  labelNames: ['method', 'route', 'status'],
+});
+
+const httpRequestDuration = new promClient.Histogram({
+  name: 'web_http_request_duration_seconds',
+  help: 'HTTP request duration in seconds',
+  labelNames: ['method', 'route', 'status'],
+  buckets: [0.005, 0.01, 0.05, 0.1, 0.5, 1, 2],
+});
+
+const inFlightRequests = new promClient.Gauge({
+  name: 'web_http_requests_in_flight',
+  help: 'HTTP requests currently being processed',
+});
+
+const funMessagesServed = new promClient.Counter({
+  name: 'web_fun_messages_served_total',
+  help: 'Fun messages served, by message index',
+  labelNames: ['index'],
+});
+
+app.use((req, res, next) => {
+  inFlightRequests.inc()
+  const end = httpRequestDuration.startTimer()
+  res.on('finish', () => {
+    const labels = { method: req.method, route: req.route?.path ?? 'unmatched', status: res.statusCode }
+    httpRequestsTotal.inc(labels)
+    end(labels)
+    inFlightRequests.dec()
+  })
+  next()
+})
+
 app.get('/', (req, res) => {
-  const message = funMessages[Math.floor(Math.random() * funMessages.length)]
+  const index = Math.floor(Math.random() * funMessages.length)
+  const message = funMessages[index]
+  funMessagesServed.inc({ index })
   console.log("Request received at", new Date().toISOString())
   console.log("x-forwarded-for:", req.get('x-forwarded-for'))
   console.log("x-real-ip:", req.get('x-real-ip'))
@@ -57,8 +98,6 @@ app.listen(port, () => {
 
 // Metrics server — separate port
 const metrics = express();
-
-promClient.collectDefaultMetrics();
 
 metrics.get('/metrics', async (req, res) => {
   console.log("Metrics request received at", new Date().toISOString())
