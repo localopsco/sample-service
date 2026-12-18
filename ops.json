@@ -1,0 +1,34 @@
+{
+  "dependencies": {
+    "gcp:cloudsql": {
+      "instances": [
+        {
+          "id": "mysqldb",
+          "engine": "mysql",
+          "version": "8.0",
+          "tier": "db-custom-1-3840",
+          "disk_gb": 10,
+          "db_name": "appdb",
+          "exports": {
+            "MYSQL_URL": "$dsn"
+          }
+        }
+      ]
+    },
+    "gcp:memorystore": {
+      "instances": [
+        {
+          "id": "cache",
+          "version": "REDIS_7_0",
+          "memory_size_gb": 1,
+          "tier": "BASIC",
+          "exports": {
+            "REDIS_ENDPOINT": "$endpoint",
+            "REDIS_HOST": "$host",
+            "REDIS_PORT": "$port"
+          }
+        }
+      ]
+    }
+  }
+}

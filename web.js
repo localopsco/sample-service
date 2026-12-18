@@ -43,6 +43,8 @@ app.get('/', (req, res) => {
 	`)
 })
 
+app.use('/kv', require('./kv'))
+
 app.get('/crash', (req, res) => {
   const fs = require('fs')
   fs.readFileSync('/nonexistent/file/that/does/not/exist.txt')
