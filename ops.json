@@ -5,6 +5,9 @@
                 {
                     "id": "testsecrets",
                     "prefix": "testsecrets",
+                    "cors": {
+                        "allowed_origins": ["https://dev.vesselcloud.xyz"]
+                    },
                     "exports": {
                         "MY_BUCKET_NAME1": "$name",
                         "MY_BUCKET_ARN1": "$arn",
