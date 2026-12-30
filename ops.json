@@ -16,6 +16,9 @@
                 {
                     "id": "testagain",
                     "prefix": "testagain",
+                    "cors": {
+                        "allowed_origins": ["https://dev2.vesselcloud.xyz"]
+                    },
                     "exports": {
                         "MY_BUCKET_NAME2": "$name",
                         "MY_BUCKET_ARN2": "$arn"
