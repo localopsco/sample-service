@@ -6,7 +6,7 @@
                     "id": "testsecrets",
                     "prefix": "testsecrets",
                     "cors": {
-                        "allowed_origins": ["https://dev.vesselcloud.xyz"]
+                        "allowed_origins": []
                     },
                     "exports": {
                         "MY_BUCKET_NAME1": "$name",
@@ -17,7 +17,7 @@
                     "id": "testagain",
                     "prefix": "testagain",
                     "cors": {
-                        "allowed_origins": ["https://dev2.vesselcloud.xyz"]
+                        "allowed_origins": ["https://dev.vesselcloud.xyz", "https://dev2.vesselcloud.xyz"]
                     },
                     "exports": {
                         "MY_BUCKET_NAME2": "$name",
