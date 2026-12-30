@@ -11,7 +11,14 @@
                     "exports": {
                         "MY_BUCKET_NAME1": "$name",
                         "MY_BUCKET_ARN1": "$arn",
-                        "MY_BUCKET_ARN_AGAIN": "$arn"
+                    }
+                },
+                {
+                    "id": "testagain",
+                    "prefix": "testagain",
+                    "exports": {
+                        "MY_BUCKET_NAME2": "$name",
+                        "MY_BUCKET_ARN2": "$arn",
                     }
                 }
             ]
